@@ -1,4 +1,4 @@
-The extension has 2 kinds of API:
+The extension has 2 APIs:
 
 - external code API
 - web API
