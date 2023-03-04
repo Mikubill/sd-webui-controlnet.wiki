@@ -15,10 +15,10 @@ The web API is useful when you want to communicate with the extension from a web
 
 The extension adds the following routes to the web API of the webui:
 
-- [POST `/controlnet/txt2img`](https://github.com/Mikubill/sd-webui-controlnet/wiki/API#route-controlnettxt2img)
-- [POST `/controlnet/img2img`](https://github.com/Mikubill/sd-webui-controlnet/wiki/API#route-controlnetimg2img)
-- GET `/controlnet/model_list`
-- POST `/controlnet/detect`
+- [POST `/controlnet/txt2img`](https://github.com/Mikubill/sd-webui-controlnet/wiki/API#route-post-controlnettxt2img)
+- [POST `/controlnet/img2img`](https://github.com/Mikubill/sd-webui-controlnet/wiki/API#route-post-controlnetimg2img)
+- [GET `/controlnet/model_list`](https://github.com/Mikubill/sd-webui-controlnet/wiki/API#route-get-controlnetmodel_list)
+- [POST `/controlnet/detect`](https://github.com/Mikubill/sd-webui-controlnet/wiki/API#route-post-controlnetdetect)
 
 All routes use the `Content-Type: application/json` header.
 
