@@ -20,9 +20,11 @@ The extension adds the following routes to the web API of the webui:
 - GET `/controlnet/model_list`
 - POST `/controlnet/detect`
 
+All routes use the `Content-Type: application/json` header.
+
 The `/controlnet/txt2img` and `/controlnet/img2img` routes serve as a temporary fix. They will probably be marked as deprecated as soon as https://github.com/AUTOMATIC1111/stable-diffusion-webui/pull/8187 is merged into `master` of webui.
 
-### Route `/controlnet/txt2img`
+### Route POST `/controlnet/txt2img`
 
 This route can be used exactly like `/sdapi/v1/txt2img`. It accepts the same json properties, with the addition of an extra property `"controlnet_units": []`. This property accepts a list of `ControlNetUnitRequest` objects. Here's an example request body:
 
@@ -39,7 +41,7 @@ This route can be used exactly like `/sdapi/v1/txt2img`. It accepts the same jso
 }
 ```
 
-### Route `/controlnet/img2img`
+### Route POST `/controlnet/img2img`
 
 This route can be used exactly like `/sdapi/v1/img2img`. It accepts the same json properties, with the addition of an extra property `"controlnet_units": []`. This property accepts a list of `ControlNetUnitRequest` objects. Here's an example request body:
 
@@ -56,20 +58,34 @@ This route can be used exactly like `/sdapi/v1/img2img`. It accepts the same jso
 }
 ```
 
+### Route GET `/controlnet/model_list`
+
+Get the list of available ControlNet models. Returns a list of strings. Each string is a candidate value for the "model" property of the `ControlNetUnitRequest` object described below.
+
+### Route POST `/controlnet/detect`
+
+Run a preprocessor by itself. Body of the route accepts a JSON object with the following property:
+
+- `"controlnet_module"` : preprocessor to use. defaults to `"None"`
+- `"controlnet_input_images"` : images to process. defaults to `[]`
+- `"controlnet_processor_res"` : resolution of the preprocessor. defaults to `512`
+- `"controlnet_threshold_a"` : first parameter of the preprocessor. only takes effect when preprocessor accepts arguments. defaults to `64`
+- `"controlnet_threshold_b"` : second parameter of the preprocessor, same as `"controlnet_threshold_a"` for usage. defaults to `64`
+
 ### `ControlNetUnitRequest` JSON Object
 
 This object describes a ControlNet processing unit entirely. It has the following properties:
 
-- "input_image": image to use in this unit. defaults to `""`
-- "module": preprocessor to use on the image passed to this unit before using it for conditioning. defaults to `"none"`
-- "model": name of the model to use for conditioning in this unit. accepts values returned by `/controlnet/model_list` route. defaults to `"None"`
-- "weight": weight of this unit. defaults to `1`
-- "resize_mode": how to resize the input image so as to fit the output resolution of the generation. defaults to `"Scale to Fit (Inner Fit)"`
-- "lowvram": whether to compensate low GPU memory with processing time. defaults to `false`
-- "processor_res": resolution of the preprocessor. defaults to `64`
-- "threshold_a": first parameter of the preprocessor. has an effect only when preprocessor accepts arguments. defaults to `64`
-- "threshold_b": second parameter of the preprocessor, same as above for usage. defaults to `64`
-- "guidance_start": ratio of generation where this unit starts to have an effect. defaults to `0`
-- "guidance_end": ratio of generation where this unit stops to have an effect. defaults to `1`
-- "guidance": deprecated. same as "guidance_end" below. defaults to `1`
-- "guessmode": whether to infer and append a basic prompt for generation. defaults to `true`
+- `"input_image"` : image to use in this unit. defaults to `""`
+- `"module"` : preprocessor to use on the image passed to this unit before using it for conditioning. defaults to `"none"`
+- `"model"` : name of the model to use for conditioning in this unit. accepts values returned by `/controlnet/model_list` route. defaults to `"None"`
+- `"weight"` : weight of this unit. defaults to `1`
+- `"resize_mode"` : how to resize the input image so as to fit the output resolution of the generation. defaults to `"Scale to Fit (Inner Fit)"`
+- `"lowvram"` : whether to compensate low GPU memory with processing time. defaults to `false`
+- `"processor_res"` : resolution of the preprocessor. defaults to `64`
+- `"threshold_a"` : first parameter of the preprocessor. only takes effect when preprocessor accepts arguments. defaults to `64`
+- `"threshold_b"` : second parameter of the preprocessor, same as above for usage. defaults to `64`
+- `"guidance_start"` : ratio of generation where this unit starts to have an effect. defaults to `0`
+- `"guidance_end"` : ratio of generation where this unit stops to have an effect. defaults to `1`
+- `"guidance"` : deprecated. same as "guidance_end" below. defaults to `1`
+- `"guessmode"` : whether to infer and append a basic prompt for generation. defaults to `true`
