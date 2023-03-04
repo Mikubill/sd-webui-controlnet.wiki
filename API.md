@@ -9,7 +9,7 @@ The web API is useful when you want to communicate with the extension from a web
 
 ## External Code API
 
-Keep an eye on #469 for this. Section will be updated when PR is merged.
+Keep an eye on https://github.com/Mikubill/sd-webui-controlnet/pull/469. Section will be updated when PR is merged.
 
 ## Web API
 
