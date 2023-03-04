@@ -118,7 +118,7 @@ This route can be used exactly like `/sdapi/v1/img2img`. It accepts the same jso
 
 ### Route GET `/controlnet/model_list`
 
-Get the list of available ControlNet models. Returns a list of strings. Each string is a candidate value for the "model" property of the `ControlNetUnitRequest` object described below.
+Get the list of available ControlNet models. Returns a dictionary of the form `{"model_list": [...]}`. Each value of `"model_list"` is a valid candidate for the "model" property of the `ControlNetUnitRequest` object described below.
 
 ### Route POST `/controlnet/detect`
 
