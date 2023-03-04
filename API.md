@@ -57,7 +57,7 @@ def update_script_args(p: StableDiffusionProcessing):
     external_code.update_cn_script_args(p.scripts, p.script_args, updated_units)
 ```
 
-#### Disable ControlNet Programatically
+#### Remove All ControlNet Arguments
 
 To remove all ControlNet processing units from an existing script runner:
 
