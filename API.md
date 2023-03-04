@@ -15,12 +15,29 @@ The web API is useful when you want to communicate with the extension from a web
 
 The extension adds the following routes to the web API of the webui:
 
-- POST `/controlnet/txt2img`
-- POST `/controlnet/img2img`
+- [POST `/controlnet/txt2img`](https://github.com/Mikubill/sd-webui-controlnet/wiki/API#route-controlnettxt2img)
+- [POST `/controlnet/img2img`](https://github.com/Mikubill/sd-webui-controlnet/wiki/API#route-controlnetimg2img)
 - GET `/controlnet/model_list`
 - POST `/controlnet/detect`
 
 The `/controlnet/txt2img` and `/controlnet/img2img` routes serve as a temporary fix. They will probably be marked as deprecated as soon as https://github.com/AUTOMATIC1111/stable-diffusion-webui/pull/8187 is merged into `master` of webui.
+
+### Route `/controlnet/txt2img`
+
+This route can be used exactly like `/sdapi/v1/txt2img`. It accepts the same json properties, with the addition of an extra property `"controlnet_units": []`. This property accepts a list of `ControlNetUnitRequest` objects. Here's an example request body:
+
+```json
+{
+  "prompt": "a cinematic shot of an impressive ants war, ant melee, armageddon",
+  "sampler_name": "Euler",
+  "controlnet_units": [
+    {
+      "input_image": "base64...",
+      "model": "diff_control_sd15_depth_fp16 [978ef0a1]"
+    }
+  ]
+}
+```
 
 ### Route `/controlnet/img2img`
 
@@ -32,18 +49,8 @@ This route can be used exactly like `/sdapi/v1/img2img`. It accepts the same jso
   "sampler_name": "Euler",
   "controlnet_units": [
     {
-      "input_image": "",
-      "module": "none",
-      "model": "diff_control_sd15_depth_fp16 [978ef0a1]",
-      "weight": 1,
-      "resize_mode": "Scale to Fit (Inner Fit)",
-      "lowvram": false,
-      "processor_res": 64,
-      "threshold_a": 64,
-      "threshold_b": 64,
-      "guidance_start": 0,
-      "guidance_end": 1,
-      "guessmode": true
+      "module": "depth",
+      "model": "diff_control_sd15_depth_fp16 [978ef0a1]"
     }
   ]
 }
