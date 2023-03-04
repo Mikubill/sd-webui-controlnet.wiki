@@ -1,0 +1,68 @@
+The extension has 2 kinds of API:
+
+- external code API
+- web API
+
+The external code API is useful when you want to control this extension from another extension.
+
+The web API is useful when you want to communicate with the extension from a web client.
+
+## External Code API
+
+...
+
+## Web API
+
+The extension adds the following routes to the web API of the webui:
+
+- POST `/controlnet/txt2img`
+- POST `/controlnet/img2img`
+- GET `/controlnet/model_list`
+- POST `/controlnet/detect`
+
+The `/controlnet/txt2img` and `/controlnet/img2img` routes serve as a temporary fix. They will probably be marked as deprecated as soon as https://github.com/AUTOMATIC1111/stable-diffusion-webui/pull/8187 is merged into `master` of webui.
+
+### Route `/controlnet/img2img`
+
+This route can be used exactly like `/sdapi/v1/img2img`. It accepts the same json properties, with the addition of an extra property `"controlnet_units": []`. This property accepts a list of `ControlNetUnitRequest` objects. Here's an example request body:
+
+```json
+{
+  "init_images": ["base64..."],
+  "sampler_name": "Euler",
+  "controlnet_units": [
+    {
+      "input_image": "",
+      "module": "none",
+      "model": "diff_control_sd15_depth_fp16 [978ef0a1]",
+      "weight": 1,
+      "resize_mode": "Scale to Fit (Inner Fit)",
+      "lowvram": false,
+      "processor_res": 64,
+      "threshold_a": 64,
+      "threshold_b": 64,
+      "guidance_start": 0,
+      "guidance_end": 1,
+      "guessmode": true
+    }
+  ]
+}
+```
+
+### `ControlNetUnitRequest` JSON Object
+
+This object describes a ControlNet processing unit entirely. It has the following properties:
+
+- "input_image": image to use in this unit. defaults to `""`
+- "module": preprocessor to use on the image passed to this unit before using it for conditioning. defaults to `"none"`
+- "model": name of the model to use for conditioning in this unit. accepts values returned by `/controlnet/model_list` route. defaults to `"None"`
+- "weight": weight of this unit. defaults to `1`
+- "resize_mode": how to resize the input image so as to fit the output resolution of the generation. defaults to `"Scale to Fit (Inner Fit)"`
+- "lowvram": whether to compensate low GPU memory with processing time. defaults to `false`
+- "processor_res": resolution of the preprocessor. defaults to `64`
+- "threshold_a": first parameter of the preprocessor. has an effect only when preprocessor accepts arguments. defaults to `64`
+- "threshold_b": second parameter of the preprocessor, same as above for usage. defaults to `64`
+- "guidance_start": ratio of generation where this unit starts to have an effect. defaults to `0`
+- "guidance_end": ratio of generation where this unit stops to have an effect. defaults to `1`
+- "guidance": deprecated. same as "guidance_end" below. defaults to `1`
+- "guessmode": whether to infer and append a basic prompt for generation. defaults to `true`
