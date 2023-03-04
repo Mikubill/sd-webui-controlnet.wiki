@@ -9,7 +9,65 @@ The web API is useful when you want to communicate with the extension from a web
 
 ## External Code API
 
-Keep an eye on https://github.com/Mikubill/sd-webui-controlnet/pull/469. Section will be updated when PR is merged.
+*This section is a WIP. It has not yet been incorporated into the `main` branch.*
+
+The extension defines the [`external_code`](https://github.com/Mikubill/sd-webui-controlnet/blob/main/scripts/external_code.py) module. This module contains functions that you can use to control the extension for generating.
+
+### Examples
+
+#### Create ControlNet Arguments
+
+To create custom arguments and pass them to the extension for generating:
+
+```python
+import importlib
+importlib.import_module('extensions.sd-webui-controlnet.scripts.external_code')
+
+def create_script_args(p: StableDiffusionProcessing):
+    models = external_code.get_models()
+    cn_units = [
+        external_code.ControlNetUnit(
+            model=models[0],  # assuming at least 1 model exists
+            ...
+        ),
+        external_code.ControlNetUnit(
+            model=models[1],  # assuming at least 2 models exist
+            ...
+        ),
+        ...
+    ]
+    external_code.update_cn_script_args(
+        script_runner=p.scripts,
+        script_args=p.script_args,
+        cn_units=cn_units,
+        is_img2img=isinstance(p, StableDiffusionProcessingImg2Img))
+```
+
+#### Update Existing Arguments
+
+To update the ControlNet processing units from an existing script runner:
+
+```python
+import importlib
+importlib.import_module('extensions.sd-webui-controlnet.scripts.external_code')
+
+def update_script_args(p: StableDiffusionProcessing):
+    cn_units = external_code.get_all_units(p.scripts, p.script_args)
+    updated_units = update_units(cn_units)  # user defined
+    external_code.update_cn_script_args(p.scripts, p.script_args, updated_units)
+```
+
+#### Disable ControlNet Programatically
+
+To remove all ControlNet processing units from an existing script runner:
+
+```python
+import importlib
+importlib.import_module('extensions.sd-webui-controlnet.scripts.external_code')
+
+def disable_controlnet(p: StableDiffusionProcessing):
+    external_code.update_cn_script_args(p.scripts, p.script_args, [])
+```
 
 ## Web API
 
