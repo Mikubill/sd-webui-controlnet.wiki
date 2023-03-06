@@ -58,7 +58,7 @@ def update_script_args(p: StableDiffusionProcessing):
 
 #### Remove All ControlNet Arguments
 
-To remove all ControlNet processing units from an existing script runner:
+To remove all ControlNet processing units from an existing script runner: (essentially has the same effect as disabling the extension)
 
 ```python
 import importlib
