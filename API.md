@@ -140,7 +140,7 @@ This object describes a ControlNet processing unit entirely. It has the followin
 - `"processor_res"` : resolution of the preprocessor. defaults to `64`
 - `"threshold_a"` : first parameter of the preprocessor. only takes effect when preprocessor accepts arguments. defaults to `64`
 - `"threshold_b"` : second parameter of the preprocessor, same as above for usage. defaults to `64`
-- `"guidance_start"` : ratio of generation where this unit starts to have an effect. defaults to `0`
-- `"guidance_end"` : ratio of generation where this unit stops to have an effect. defaults to `1`
-- `"guidance"` : deprecated. same as "guidance_end" below. defaults to `1`
+- `"guidance_start"` : ratio of generation where this unit starts to have an effect. defaults to `0.0`
+- `"guidance_end"` : ratio of generation where this unit stops to have an effect. defaults to `1.0`
+- `"guidance"` : deprecated. same as "guidance_end" above. defaults to `1`
 - `"guessmode"` : whether to infer and append a basic prompt for generation. defaults to `true`
