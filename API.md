@@ -135,7 +135,10 @@ This object describes a ControlNet processing unit entirely. It has the followin
 - `"module"` : preprocessor to use on the image passed to this unit before using it for conditioning. defaults to `"none"`
 - `"model"` : name of the model to use for conditioning in this unit. accepts values returned by `/controlnet/model_list` route. defaults to `"None"`
 - `"weight"` : weight of this unit. defaults to `1`
-- `"resize_mode"` : how to resize the input image so as to fit the output resolution of the generation. defaults to `"Scale to Fit (Inner Fit)"`
+- `"resize_mode"` : how to resize the input image so as to fit the output resolution of the generation. defaults to `"Scale to Fit (Inner Fit)"`. Accepted values:
+    - `0` or `"Just Resize"` : simply resize the image to the target width/height
+    - `1` or `"Scale to Fit (Inner Fit)"` : scale and crop to fit smallest dimension. preserves proportions.
+    - `2` or `"Envelope (Outer Fit)"` : scale to fit largest dimension. preserves proportions.
 - `"lowvram"` : whether to compensate low GPU memory with processing time. defaults to `false`
 - `"processor_res"` : resolution of the preprocessor. defaults to `64`
 - `"threshold_a"` : first parameter of the preprocessor. only takes effect when preprocessor accepts arguments. defaults to `64`
