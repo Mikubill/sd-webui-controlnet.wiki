@@ -21,7 +21,7 @@ To create custom arguments and pass them to the extension for generating:
 
 ```python
 import importlib
-importlib.import_module('extensions.sd-webui-controlnet.scripts.external_code')
+external_code = importlib.import_module('extensions.sd-webui-controlnet.scripts.external_code', 'external_code')
 
 def create_script_args(p: StableDiffusionProcessing):
     models = external_code.get_models()
@@ -49,7 +49,7 @@ To update the ControlNet processing units from an existing script runner:
 
 ```python
 import importlib
-importlib.import_module('extensions.sd-webui-controlnet.scripts.external_code')
+external_code = importlib.import_module('extensions.sd-webui-controlnet.scripts.external_code', 'external_code')
 
 def update_script_args(p: StableDiffusionProcessing):
     cn_units = external_code.get_all_units(p.scripts, p.script_args)
@@ -63,7 +63,7 @@ To remove all ControlNet processing units from an existing script runner:
 
 ```python
 import importlib
-importlib.import_module('extensions.sd-webui-controlnet.scripts.external_code')
+external_code = importlib.import_module('extensions.sd-webui-controlnet.scripts.external_code', 'external_code')
 
 def disable_controlnet(p: StableDiffusionProcessing):
     external_code.update_cn_script_args(p.scripts, p.script_args, [])
