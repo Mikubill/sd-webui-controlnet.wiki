@@ -9,8 +9,6 @@ The web API is useful when you want to communicate with the extension from a web
 
 ## External Code API
 
-*This section is a WIP. It has not yet been incorporated into the `main` branch.*
-
 The extension defines the [`external_code`](https://github.com/Mikubill/sd-webui-controlnet/blob/main/scripts/external_code.py) module. This module contains functions that you can use to control the extension for generating.
 
 ### Examples
