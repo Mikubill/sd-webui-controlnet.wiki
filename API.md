@@ -36,11 +36,7 @@ def create_script_args(p: StableDiffusionProcessing):
         ),
         ...
     ]
-    external_code.update_cn_script_args(
-        script_runner=p.scripts,
-        script_args=p.script_args,
-        cn_units=cn_units,
-        is_img2img=isinstance(p, StableDiffusionProcessingImg2Img))
+    external_code.update_cn_script_in_processing(p, cn_units, is_img2img=isinstance(p, StableDiffusionProcessingImg2Img))
 ```
 
 #### Update Existing Arguments
@@ -52,9 +48,12 @@ import importlib
 external_code = importlib.import_module('extensions.sd-webui-controlnet.scripts.external_code', 'external_code')
 
 def update_script_args(p: StableDiffusionProcessing):
-    cn_units = external_code.get_all_units(p.scripts, p.script_args)
-    updated_units = update_units(cn_units)  # user defined
-    external_code.update_cn_script_args(p.scripts, p.script_args, updated_units)
+    cn_units = external_code.get_all_units_in_processing(p)
+    cn_units[0].resize_mode = external_code.ResizeMode.RESIZE
+    cn_units[0].model = ...
+    cn_units[1].image = None
+    ...
+    external_code.update_cn_script_in_processing(p, updated_units)
 ```
 
 #### Remove All ControlNet Arguments
@@ -66,7 +65,7 @@ import importlib
 external_code = importlib.import_module('extensions.sd-webui-controlnet.scripts.external_code', 'external_code')
 
 def disable_controlnet(p: StableDiffusionProcessing):
-    external_code.update_cn_script_args(p.scripts, p.script_args, [])
+    external_code.update_cn_script_in_processing(p, [])
 ```
 
 ## Web API
