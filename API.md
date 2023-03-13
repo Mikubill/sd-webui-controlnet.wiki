@@ -68,7 +68,7 @@ def disable_controlnet(p: StableDiffusionProcessing):
 
 ## Web API
 
-*API Update: The `/controlnet/txt2img` and `/controlnet/img2img` routes are deprecated. Consider migrating to the `/sdapi/v1/txt2img` and `/sdapi/v1/img2img` routes instead.*
+*API Update: The `/controlnet/txt2img` and `/controlnet/img2img` routes are deprecated. Consider [migrating](https://github.com/Mikubill/sd-webui-controlnet/wiki/API#migrating-from-controlnet2img-to-sdapiv12img) to the `/sdapi/v1/txt2img` and `/sdapi/v1/img2img` routes instead.*
 
 The extension adds the following routes to the web API of the webui:
 
