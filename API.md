@@ -34,7 +34,7 @@ def create_script_args(p: StableDiffusionProcessing):
         ),
         ...
     ]
-    external_code.update_cn_script_in_processing(p, cn_units, is_img2img=isinstance(p, StableDiffusionProcessingImg2Img))
+    external_code.update_cn_script_in_processing(p, cn_units)
 ```
 
 #### Update Existing Arguments
@@ -152,7 +152,7 @@ This object describes a ControlNet processing unit entirely. It has the followin
 
 *Disclaimer: this section is subject to change rapidly in the next days. The target structure should stay similar overall but there may be 1 or 2 minor changes in the final revision.*
 
-`ControlNetUnitRequest` objects do not have to be updated. `ControlNetUnitRequest` json objects can just be forwarded to the argument list of the ControlNet script, with the addition of 2 positional arguments at the beginning. They are 2 boolean values representing whether the extension is running in img2img and whether it is to pretend to run from the gradio interface. (i.e. `is_img2img` and `is_ui`)
+`ControlNetUnitRequest` objects do not have to be updated. `ControlNetUnitRequest` json objects can just be forwarded to the argument list of the ControlNet script, with the addition of 1 boolean value representing whether the extension is to pretend to run from the gradio interface. (named `is_ui` in code)
 
 #### Examples
 
@@ -165,7 +165,6 @@ This is the `/controlnet/txt2img` [example](https://github.com/Mikubill/sd-webui
   "alwayson_scripts": {
     "controlnet": {
       "args": [
-        false,
         false,
         {
           "input_image": "base64...",
@@ -188,7 +187,6 @@ This is the `/controlnet/img2img` [example](https://github.com/Mikubill/sd-webui
   "alwayson_scripts": {
     "controlnet": {
       "args": [
-        true,
         false,
         {
           "module": "depth",
