@@ -175,8 +175,7 @@ This is the `/controlnet/txt2img` [example](https://github.com/Mikubill/sd-webui
   }
 }
 ```
-
-The first `false` is to tell controlnet it is running in txt2img, and the second `false` is to tell controlnet that it is an API call.
+The boolean value `false` before controlnet objects tells controlnet that it has been called from the API.
 
 This is the `/controlnet/img2img` [example](https://github.com/Mikubill/sd-webui-controlnet/wiki/API#route-post-controlnetimg2img) converted to work with `/sdapi/v1/img2img`:
 
@@ -197,4 +196,4 @@ This is the `/controlnet/img2img` [example](https://github.com/Mikubill/sd-webui
   }
 }
 ```
-The first value `true` passed to controlnet is to tell the extension it is running in txt2img, and the second `false` is to tell controlnet that it is an API call.
+The boolean value `false` before controlnet objects tells controlnet that it has been called from the API.
