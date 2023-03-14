@@ -132,6 +132,7 @@ Run a preprocessor by itself. Body of the route accepts a JSON object with the f
 This object describes a ControlNet processing unit entirely. It has the following properties:
 
 - `"input_image"` : image to use in this unit. defaults to `""`
+- `"mask"` : mask to filter the image. defaults to `""`
 - `"module"` : preprocessor to use on the image passed to this unit before using it for conditioning. defaults to `"none"`
 - `"model"` : name of the model to use for conditioning in this unit. accepts values returned by `/controlnet/model_list` route. defaults to `"None"`
 - `"weight"` : weight of this unit. defaults to `1`
