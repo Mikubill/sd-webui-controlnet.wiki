@@ -76,6 +76,7 @@ The extension adds the following routes to the web API of the webui:
 - [POST `/controlnet/img2img`](https://github.com/Mikubill/sd-webui-controlnet/wiki/API#route-post-controlnetimg2img) **(deprecated)**
 - [GET `/controlnet/model_list`](https://github.com/Mikubill/sd-webui-controlnet/wiki/API#route-get-controlnetmodel_list)
 - [POST `/controlnet/detect`](https://github.com/Mikubill/sd-webui-controlnet/wiki/API#route-post-controlnetdetect)
+- [GET `/controlnet/version`](https://github.com/Mikubill/sd-webui-controlnet/wiki/API#route-get-controlnetversion)
 
 All routes use the `Content-Type: application/json` header.
 
@@ -126,6 +127,12 @@ Run a preprocessor by itself. Body of the route accepts a JSON object with the f
 - `"controlnet_processor_res"` : resolution of the preprocessor. defaults to `512`
 - `"controlnet_threshold_a"` : first parameter of the preprocessor. only takes effect when preprocessor accepts arguments. defaults to `64`
 - `"controlnet_threshold_b"` : second parameter of the preprocessor, same as `"controlnet_threshold_a"` for usage. defaults to `64`
+
+### Route GET `/controlnet/version`
+
+Get running API version. Returns a dictionary of the form `{"version": n}` where `n` is an integer.
+
+The current API version is `1`.
 
 ### `ControlNetUnitRequest` JSON Object
 
