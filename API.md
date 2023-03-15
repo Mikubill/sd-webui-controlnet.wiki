@@ -153,7 +153,7 @@ This object describes a ControlNet processing unit entirely. It has the followin
 
 *Disclaimer: this section is subject to change rapidly in the next days. The target structure should stay similar overall but there may be 1 or 2 minor changes in the final revision.*
 
-`ControlNetUnitRequest` objects do not have to be updated. `ControlNetUnitRequest` json objects can just be forwarded to the argument list of the ControlNet script, with the addition of 1 boolean value representing whether the extension is to pretend to run from the gradio interface. (named `is_ui` in code)
+`ControlNetUnitRequest` objects do not have to be updated. `ControlNetUnitRequest` json objects can just be forwarded to the argument list of the ControlNet script.
 
 #### Examples
 
@@ -166,7 +166,6 @@ This is the `/controlnet/txt2img` [example](https://github.com/Mikubill/sd-webui
   "alwayson_scripts": {
     "controlnet": {
       "args": [
-        false,
         {
           "input_image": "base64...",
           "model": "diff_control_sd15_depth_fp16 [978ef0a1]"
@@ -176,7 +175,6 @@ This is the `/controlnet/txt2img` [example](https://github.com/Mikubill/sd-webui
   }
 }
 ```
-The boolean value `false` before controlnet objects tells controlnet that it has been called from the API.
 
 This is the `/controlnet/img2img` [example](https://github.com/Mikubill/sd-webui-controlnet/wiki/API#route-post-controlnetimg2img) converted to work with `/sdapi/v1/img2img`:
 
@@ -187,7 +185,6 @@ This is the `/controlnet/img2img` [example](https://github.com/Mikubill/sd-webui
   "alwayson_scripts": {
     "controlnet": {
       "args": [
-        false,
         {
           "module": "depth",
           "model": "diff_control_sd15_depth_fp16 [978ef0a1]"
@@ -197,4 +194,3 @@ This is the `/controlnet/img2img` [example](https://github.com/Mikubill/sd-webui
   }
 }
 ```
-The boolean value `false` before controlnet objects tells controlnet that it has been called from the API.
