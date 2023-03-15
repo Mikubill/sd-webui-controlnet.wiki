@@ -158,8 +158,6 @@ This object describes a ControlNet processing unit entirely. It has the followin
 
 ### Migrating from `/controlnet/*2img` to `/sdapi/v1/*2img`
 
-*Disclaimer: this section is subject to change rapidly in the next days. The target structure should stay similar overall but there may be 1 or 2 minor changes in the final revision.*
-
 `ControlNetUnitRequest` objects do not have to be updated. `ControlNetUnitRequest` json objects can just be forwarded to the argument list of the ControlNet script.
 
 #### Examples
