@@ -140,7 +140,7 @@ This object describes a ControlNet processing unit entirely. It has the followin
 
 - `"input_image"` : image to use in this unit. defaults to `""`
 - `"mask"` : mask to filter the image. defaults to `""`
-- `"module"` : preprocessor to use on the image passed to this unit before using it for conditioning. defaults to `"none"`
+- `"module"` : preprocessor to use on the image passed to this unit before using it for conditioning. accepts values returned by `/controlnet/module_list`. defaults to `"none"`
 - `"model"` : name of the model to use for conditioning in this unit. accepts values returned by `/controlnet/model_list` route. defaults to `"None"`
 - `"weight"` : weight of this unit. defaults to `1`
 - `"resize_mode"` : how to resize the input image so as to fit the output resolution of the generation. defaults to `"Scale to Fit (Inner Fit)"`. Accepted values:
