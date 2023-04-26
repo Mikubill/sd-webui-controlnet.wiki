@@ -167,7 +167,7 @@ This object describes a ControlNet processing unit entirely. It has the followin
 - `"guidance_start"` : ratio of generation where this unit starts to have an effect. defaults to `0.0`
 - `"guidance_end"` : ratio of generation where this unit stops to have an effect. defaults to `1.0`
 - `"guidance"` : deprecated. same as "guidance_end" above. defaults to `1`
-- `"control_mode"` : whether to infer and append a basic prompt for generation. defaults to `0`. Accepted values:
+- `"control_mode"` : See the [related issue](https://github.com/Mikubill/sd-webui-controlnet/issues/1011) for usage. defaults to `0`. Accepted values:
     - `0` or `"Balanced"` : balanced, no preference between prompt and control model
     - `1` or `"My prompt is more important"` : the prompt has more impact than the model
     - `2` or `"ControlNet is more important"` : the controlnet model has more impact than the prompt
