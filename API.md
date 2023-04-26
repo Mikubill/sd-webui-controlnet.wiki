@@ -135,7 +135,7 @@ Request parameters:
 
 Run a preprocessor by itself. Body of the route accepts a JSON object with the following property:
 
-- `"controlnet_module"` : preprocessor to use. defaults to `"None"`
+- `"controlnet_module"` : preprocessor to use. defaults to `"none"`
 - `"controlnet_input_images"` : images to process. defaults to `[]`
 - `"controlnet_processor_res"` : resolution of the preprocessor. defaults to `512`
 - `"controlnet_threshold_a"` : first parameter of the preprocessor. only takes effect when preprocessor accepts arguments. defaults to `64`
