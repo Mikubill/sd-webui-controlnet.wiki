@@ -75,12 +75,15 @@ The extension adds the following routes to the web API of the webui:
 - [POST `/controlnet/txt2img`](https://github.com/Mikubill/sd-webui-controlnet/wiki/API#route-post-controlnettxt2img) **(deprecated)**
 - [POST `/controlnet/img2img`](https://github.com/Mikubill/sd-webui-controlnet/wiki/API#route-post-controlnetimg2img) **(deprecated)**
 - [GET `/controlnet/model_list`](https://github.com/Mikubill/sd-webui-controlnet/wiki/API#route-get-controlnetmodel_list)
+- [GET `/controlnet/module_list`](https://github.com/Mikubill/sd-webui-controlnet/wiki/API#route-get-controlnetmodule_list)
 - [POST `/controlnet/detect`](https://github.com/Mikubill/sd-webui-controlnet/wiki/API#route-post-controlnetdetect)
 - [GET `/controlnet/version`](https://github.com/Mikubill/sd-webui-controlnet/wiki/API#route-get-controlnetversion)
 
 All routes use the `Content-Type: application/json` header.
 
 ### Route POST `/controlnet/txt2img`
+
+*API Update: The `/controlnet/txt2img` and `/controlnet/img2img` routes are deprecated. Consider [migrating](https://github.com/Mikubill/sd-webui-controlnet/wiki/API#migrating-from-controlnet2img-to-sdapiv12img) to the `/sdapi/v1/txt2img` and `/sdapi/v1/img2img` routes instead.*
 
 This route can be used exactly like `/sdapi/v1/txt2img`. It accepts the same json properties, with the addition of an extra property `"controlnet_units": []`. This property accepts a list of `ControlNetUnitRequest` objects. Here's an example request body:
 
@@ -98,6 +101,8 @@ This route can be used exactly like `/sdapi/v1/txt2img`. It accepts the same jso
 ```
 
 ### Route POST `/controlnet/img2img`
+
+*API Update: The `/controlnet/txt2img` and `/controlnet/img2img` routes are deprecated. Consider [migrating](https://github.com/Mikubill/sd-webui-controlnet/wiki/API#migrating-from-controlnet2img-to-sdapiv12img) to the `/sdapi/v1/txt2img` and `/sdapi/v1/img2img` routes instead.*
 
 This route can be used exactly like `/sdapi/v1/img2img`. It accepts the same json properties, with the addition of an extra property `"controlnet_units": []`. This property accepts a list of `ControlNetUnitRequest` objects. Here's an example request body:
 
@@ -117,6 +122,14 @@ This route can be used exactly like `/sdapi/v1/img2img`. It accepts the same jso
 ### Route GET `/controlnet/model_list`
 
 Get the list of available ControlNet models. Returns a dictionary of the form `{"model_list": [...]}`. Each value of `"model_list"` is a valid candidate for the "model" property of the `ControlNetUnitRequest` object described below.
+
+### Route GET `/controlnet/module_list`
+
+Get the list of available preprocessors. Returns a dictionary of the form `{"module_list": [...]}`. Each value of `"module_list"` is a valid candidate for the "module" property of the `ControlNetUnitRequest` object described below.
+
+Request parameters:
+
+- `alias_names=true` : whether to get the ui alias names instead of internal keys. Defaults to `false`
 
 ### Route POST `/controlnet/detect`
 
@@ -138,8 +151,8 @@ The current API version is `1`.
 
 This object describes a ControlNet processing unit entirely. It has the following properties:
 
-- `"input_image"` : image to use in this unit. defaults to `""`
-- `"mask"` : mask to filter the image. defaults to `""`
+- `"input_image"` : image to use in this unit. defaults to `null`
+- `"mask"` : mask to filter the image. defaults to `null`
 - `"module"` : preprocessor to use on the image passed to this unit before using it for conditioning. accepts values returned by the `/controlnet/module_list` route. defaults to `"none"`
 - `"model"` : name of the model to use for conditioning in this unit. accepts values returned by the `/controlnet/model_list` route. defaults to `"None"`
 - `"weight"` : weight of this unit. defaults to `1`
@@ -154,7 +167,10 @@ This object describes a ControlNet processing unit entirely. It has the followin
 - `"guidance_start"` : ratio of generation where this unit starts to have an effect. defaults to `0.0`
 - `"guidance_end"` : ratio of generation where this unit stops to have an effect. defaults to `1.0`
 - `"guidance"` : deprecated. same as "guidance_end" above. defaults to `1`
-- `"guessmode"` : whether to infer and append a basic prompt for generation. defaults to `true`
+- `"control_mode"` : whether to infer and append a basic prompt for generation. defaults to `0`. Accepted values:
+    - `0` or `"Balanced"` : balanced, no preference between prompt and control model
+    - `1` or `"My prompt is more important"` : the prompt has more impact than the model
+    - `2` or `"ControlNet is more important"` : the controlnet model has more impact than the prompt
 
 ### Migrating from `/controlnet/*2img` to `/sdapi/v1/*2img`
 
