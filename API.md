@@ -127,7 +127,6 @@ This object describes a ControlNet processing unit entirely. It has the followin
 - `"threshold_b"` : second parameter of the preprocessor, same as above for usage. defaults to `64`
 - `"guidance_start"` : ratio of generation where this unit starts to have an effect. defaults to `0.0`
 - `"guidance_end"` : ratio of generation where this unit stops to have an effect. defaults to `1.0`
-- `"guidance"` : deprecated. same as "guidance_end" above. defaults to `1`
 - `"control_mode"` : See the [related issue](https://github.com/Mikubill/sd-webui-controlnet/issues/1011) for usage. defaults to `0`. Accepted values:
     - `0` or `"Balanced"` : balanced, no preference between prompt and control model
     - `1` or `"My prompt is more important"` : the prompt has more impact than the model
@@ -176,3 +175,5 @@ This is the example to work with `/sdapi/v1/img2img`:
   }
 }
 ```
+
+See also [WebUI's sd-api-v1](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/API).
