@@ -68,7 +68,7 @@ def disable_controlnet(p: StableDiffusionProcessing):
 
 ## Web API
 
-*API Update: The `/controlnet/txt2img` and `/controlnet/img2img` routes are deprecated. Please use the `/sdapi/v1/txt2img` and `/sdapi/v1/img2img` routes instead.*
+*API Update: The `/controlnet/txt2img` and `/controlnet/img2img` routes have been removed. Please use the `/sdapi/v1/txt2img` and `/sdapi/v1/img2img` routes instead.*
 
 The extension adds the following routes to the web API of the webui:
 
@@ -134,7 +134,7 @@ This object describes a ControlNet processing unit entirely. It has the followin
 
 ### Integrating `/sdapi/v1/*2img`
 
-`ControlNetUnitRequest` objects do not have to be updated. `ControlNetUnitRequest` json objects can just be forwarded to the argument list of the ControlNet script.
+Pass `ControlNetUnitRequest` objects to the argument list of the ControlNet script.
 
 #### Examples
 
