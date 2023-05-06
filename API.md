@@ -68,56 +68,17 @@ def disable_controlnet(p: StableDiffusionProcessing):
 
 ## Web API
 
-*API Update: The `/controlnet/txt2img` and `/controlnet/img2img` routes are deprecated. Consider [migrating](https://github.com/Mikubill/sd-webui-controlnet/wiki/API#migrating-from-controlnet2img-to-sdapiv12img) to the `/sdapi/v1/txt2img` and `/sdapi/v1/img2img` routes instead.*
+*API Update: The `/controlnet/txt2img` and `/controlnet/img2img` routes are deprecated. Please use the `/sdapi/v1/txt2img` and `/sdapi/v1/img2img` routes instead.*
 
 The extension adds the following routes to the web API of the webui:
 
-- [POST `/controlnet/txt2img`](https://github.com/Mikubill/sd-webui-controlnet/wiki/API#route-post-controlnettxt2img) **(deprecated)**
-- [POST `/controlnet/img2img`](https://github.com/Mikubill/sd-webui-controlnet/wiki/API#route-post-controlnetimg2img) **(deprecated)**
 - [GET `/controlnet/model_list`](https://github.com/Mikubill/sd-webui-controlnet/wiki/API#route-get-controlnetmodel_list)
 - [GET `/controlnet/module_list`](https://github.com/Mikubill/sd-webui-controlnet/wiki/API#route-get-controlnetmodule_list)
 - [POST `/controlnet/detect`](https://github.com/Mikubill/sd-webui-controlnet/wiki/API#route-post-controlnetdetect)
 - [GET `/controlnet/version`](https://github.com/Mikubill/sd-webui-controlnet/wiki/API#route-get-controlnetversion)
+- [`/sdapi/v1/txt2img` and `/sdapi/v1/img2img`](https://github.com/Mikubill/sd-webui-controlnet/wiki/API#integrating-sdapiv12img)
 
 All routes use the `Content-Type: application/json` header.
-
-### Route POST `/controlnet/txt2img`
-
-*API Update: The `/controlnet/txt2img` and `/controlnet/img2img` routes are deprecated. Consider [migrating](https://github.com/Mikubill/sd-webui-controlnet/wiki/API#migrating-from-controlnet2img-to-sdapiv12img) to the `/sdapi/v1/txt2img` and `/sdapi/v1/img2img` routes instead.*
-
-This route can be used exactly like `/sdapi/v1/txt2img`. It accepts the same json properties, with the addition of an extra property `"controlnet_units": []`. This property accepts a list of `ControlNetUnitRequest` objects. Here's an example request body:
-
-```json
-{
-  "prompt": "a cinematic shot of an impressive ants war, ant melee, armageddon",
-  "sampler_name": "Euler",
-  "controlnet_units": [
-    {
-      "input_image": "base64...",
-      "model": "diff_control_sd15_depth_fp16 [978ef0a1]"
-    }
-  ]
-}
-```
-
-### Route POST `/controlnet/img2img`
-
-*API Update: The `/controlnet/txt2img` and `/controlnet/img2img` routes are deprecated. Consider [migrating](https://github.com/Mikubill/sd-webui-controlnet/wiki/API#migrating-from-controlnet2img-to-sdapiv12img) to the `/sdapi/v1/txt2img` and `/sdapi/v1/img2img` routes instead.*
-
-This route can be used exactly like `/sdapi/v1/img2img`. It accepts the same json properties, with the addition of an extra property `"controlnet_units": []`. This property accepts a list of `ControlNetUnitRequest` objects. Here's an example request body:
-
-```json
-{
-  "init_images": ["base64..."],
-  "sampler_name": "Euler",
-  "controlnet_units": [
-    {
-      "module": "depth",
-      "model": "diff_control_sd15_depth_fp16 [978ef0a1]"
-    }
-  ]
-}
-```
 
 ### Route GET `/controlnet/model_list`
 
@@ -172,7 +133,7 @@ This object describes a ControlNet processing unit entirely. It has the followin
     - `1` or `"My prompt is more important"` : the prompt has more impact than the model
     - `2` or `"ControlNet is more important"` : the controlnet model has more impact than the prompt
 
-### Migrating from `/controlnet/*2img` to `/sdapi/v1/*2img`
+### Integrating `/sdapi/v1/*2img`
 
 `ControlNetUnitRequest` objects do not have to be updated. `ControlNetUnitRequest` json objects can just be forwarded to the argument list of the ControlNet script.
 
