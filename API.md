@@ -139,7 +139,7 @@ This object describes a ControlNet processing unit entirely. It has the followin
 
 #### Examples
 
-This is the `/controlnet/txt2img` [example](https://github.com/Mikubill/sd-webui-controlnet/wiki/API#route-post-controlnettxt2img) converted to work with `/sdapi/v1/txt2img`:
+This is the example to work with `/sdapi/v1/txt2img`:
 
 ```json
 {
@@ -158,7 +158,7 @@ This is the `/controlnet/txt2img` [example](https://github.com/Mikubill/sd-webui
 }
 ```
 
-This is the `/controlnet/img2img` [example](https://github.com/Mikubill/sd-webui-controlnet/wiki/API#route-post-controlnetimg2img) converted to work with `/sdapi/v1/img2img`:
+This is the example to work with `/sdapi/v1/img2img`:
 
 ```json
 {
