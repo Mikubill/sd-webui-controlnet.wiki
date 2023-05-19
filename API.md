@@ -113,7 +113,7 @@ The current API version is `1`.
 This object describes a ControlNet processing unit entirely. It has the following properties:
 
 - `"input_image"` : image to use in this unit. defaults to `null`
-- `"mask"` : mask to filter the image. defaults to `null`
+- `"mask"` : mask pixel_perfect to filter the image. defaults to `null`
 - `"module"` : preprocessor to use on the image passed to this unit before using it for conditioning. accepts values returned by the `/controlnet/module_list` route. defaults to `"none"`
 - `"model"` : name of the model to use for conditioning in this unit. accepts values returned by the `/controlnet/model_list` route. defaults to `"None"`
 - `"weight"` : weight of this unit. defaults to `1`
@@ -127,10 +127,11 @@ This object describes a ControlNet processing unit entirely. It has the followin
 - `"threshold_b"` : second parameter of the preprocessor, same as above for usage. defaults to `64`
 - `"guidance_start"` : ratio of generation where this unit starts to have an effect. defaults to `0.0`
 - `"guidance_end"` : ratio of generation where this unit stops to have an effect. defaults to `1.0`
-- `"control_mode"` : See the [related issue](https://github.com/Mikubill/sd-webui-controlnet/issues/1011) for usage. defaults to `0`. Accepted values:
+- `"control_mode"` : see the [related issue](https://github.com/Mikubill/sd-webui-controlnet/issues/1011) for usage. defaults to `0`. Accepted values:
     - `0` or `"Balanced"` : balanced, no preference between prompt and control model
     - `1` or `"My prompt is more important"` : the prompt has more impact than the model
     - `2` or `"ControlNet is more important"` : the controlnet model has more impact than the prompt
+- `"pixel_perfect"` : enable pixel-perfect preprocessor. defaults to `false`
 
 ### Integrating `/sdapi/v1/*2img`
 
