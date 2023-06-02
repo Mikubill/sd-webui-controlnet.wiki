@@ -193,7 +193,7 @@ from PIL import Image
 url = "http://127.0.0.1:7860"
 
 # Read Image in RGB order
-img = cv2.imread('your_image.jpg')[:, :, ::-1]
+img = cv2.imread('your_image.jpg')
 
 # Encode into PNG and send to ControlNet
 retval, bytes = cv2.imencode('.png', img)
