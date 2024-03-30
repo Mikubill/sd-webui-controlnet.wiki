@@ -1,0 +1,50 @@
+This page documents multiple sources of models for the ControlNet extension.
+
+### Introduction
+ControlNets allow yout to guide the image generation with user supplied images. 
+The original implentation with examples can be found in https://github.com/lllyasviel/ControlNet.
+
+### Installation
+After you download models, please put them under `models/ControlNet`.
+
+### Stable Diffusion 1.5 / 2.0
+Stable Diffusion 1.5 and Stable Diffusion 2.0 ControlNet models are compatible with each other.
+There are three different type of models available of which one needs to be present for ControlNets to function
+- **LARGE** - these are the original models supplied by the author of ControlNet. Each of them is 1.45 GB large and can be found [here](https://huggingface.co/lllyasviel/ControlNet-v1-1/tree/main).
+- **MEDIUM** - these have been shrunk to half their size by converting them to 16 bit. Each of them is 723 MB large and can be found [here](https://huggingface.co/comfyanonymous/ControlNet-v1-1_fp16_safetensors/tree/main).
+- **SMALL** - these are LoRa implementations that only use 136 MB each and can be found [here](https://huggingface.co/comfyanonymous/ControlNet-v1-1_fp16_safetensors/tree/main).
+
+### Stable Diffusion XL
+There is no official SDXL ControlNet model. All models come from Stable Diffusion community. Here are some collections of SDXL models:
+#### [Lvmin's collection](https://huggingface.co/lllyasviel/sd_control_collection/tree/main)
+- diffusers ControlNet
+- Controllllite
+- Stability AI Control LoRA
+- T2I Adapter
+#### [Qinglong's Controllllite SDXL models](https://huggingface.co/bdsqlsz/qinglong_controlnet-lllite/tree/main)
+- Tile realistic(NEW)
+- Tile anime
+- MLSD
+- DW pose
+- Normal
+- Recolor Luminance
+- Softedge
+- Segment animeface
+
+### Extensions
+Other models supported in the ControlNet extension.
+
+**Animal Openpose [SD1.5]** [Original Project repo](https://github.com/Mikubill/sd-webui-controlnet/discussions/2351) - [Models](https://huggingface.co/huchenlei/animal_openpose/tree/main)
+
+**IPAdapter [SD1.5 / SDXL]** [Original Project repo](https://github.com/tencent-ailab/IP-Adapter) - [Models](https://huggingface.co/h94/IP-Adapter/tree/main)
+
+**IPAdapter FaceID [SD1.5 / SDXL]** [Original Project repo](https://huggingface.co/h94/IP-Adapter-FaceID) - [Models](https://huggingface.co/h94/IP-Adapter-FaceID/tree/main)
+
+**PhotoMaker [SDXL]** [Original Project repo](https://github.com/TencentARC/PhotoMaker) - [Models](https://github.com/TencentARC/PhotoMaker#-download-models)
+
+**InstantID [SDXL]** [Original Project repo](https://github.com/InstantID/InstantID) - Follow instruction in [here](https://github.com/Mikubill/sd-webui-controlnet/discussions/2589)
+
+**Fooocus Inpaint [SDXL]**  [patch](https://huggingface.co/lllyasviel/fooocus_inpaint/resolve/main/inpaint_v26.fooocus.patch) - Needs a little more explanation
+
+### T2I Adapter
+https://huggingface.co/TencentARC/T2I-Adapter/tree/main/models
