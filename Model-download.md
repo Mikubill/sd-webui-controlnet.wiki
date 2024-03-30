@@ -6,6 +6,8 @@ The original implentation with examples can be found in https://github.com/lllya
 
 ### Installation
 After you download models, please put them under `models/ControlNet`.
+You need to download model files ending with ".pth" / ".safetensors" / ".bin".
+Do not right-click the filenames in HuggingFace website to download. Some users right-clicked those HuggingFace HTML websites and saved those HTML pages as PTH/YAML files. They are not downloading correct files. Instead, please click the small download arrow “↓” icon in HuggingFace to download.
 
 ### Stable Diffusion 1.5 / 2.0
 Stable Diffusion 1.5 and Stable Diffusion 2.0 ControlNet models are compatible with each other.
