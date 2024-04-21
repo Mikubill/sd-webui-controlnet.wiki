@@ -50,6 +50,8 @@ Other models supported in the ControlNet extension.
 
 **IPAdapter FaceID [SD1.5 / SDXL]** [Original Project repo](https://huggingface.co/h94/IP-Adapter-FaceID) - [Models](https://huggingface.co/h94/IP-Adapter-FaceID/tree/main)
 
+**IPAdapter Composition [SD1.5 / SDXL]** [Models](https://huggingface.co/ostris/ip-composition-adapter/tree/main) [Note: need to rename model files to `ip-adapter_plus_composition_sd15.safetensors` and `ip-adapter_plus_composition_sdxl.safetensors`]
+
 **PhotoMaker [SDXL]** [Original Project repo](https://github.com/TencentARC/PhotoMaker) - [Models](https://github.com/TencentARC/PhotoMaker#-download-models)
 
 **InstantID [SDXL]** [Original Project repo](https://github.com/InstantID/InstantID) - Follow instruction in [here](https://github.com/Mikubill/sd-webui-controlnet/discussions/2589)
