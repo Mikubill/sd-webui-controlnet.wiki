@@ -10,11 +10,17 @@ You need to download model files ending with ".pth" / ".safetensors" / ".bin".
 Do not right-click the filenames in HuggingFace website to download. Some users right-clicked those HuggingFace HTML websites and saved those HTML pages as PTH/YAML files. They are not downloading correct files. Instead, please click the small download arrow “↓” icon in HuggingFace to download.
 
 ### Stable Diffusion 1.5 / 2.0
+#### Official ControlNet 1.1 models
 Stable Diffusion 1.5 and Stable Diffusion 2.0 ControlNet models are compatible with each other.
 There are three different type of models available of which one needs to be present for ControlNets to function
 - **LARGE** - these are the original models supplied by the author of ControlNet. Each of them is 1.45 GB large and can be found [here](https://huggingface.co/lllyasviel/ControlNet-v1-1/tree/main).
 - **MEDIUM** - these have been shrunk to half their size by converting them to 16 bit. Each of them is 723 MB large and can be found [here](https://huggingface.co/comfyanonymous/ControlNet-v1-1_fp16_safetensors/tree/main).
 - **SMALL** - these are LoRa implementations that only use 136 MB each and can be found [here](https://huggingface.co/comfyanonymous/ControlNet-v1-1_fp16_safetensors/tree/main).
+
+#### ControlNet++ models
+[ControlNet++](https://liming-ai.github.io/ControlNet_Plus_Plus/) offers better alignment of output against input condition by replacing the latent space loss function with pixel space cross entropy loss between input control condition and control condition extracted from diffusion output. You can download models in following sources:
+- **LARGE (fp32)** - https://huggingface.co/spaces/limingcv/ControlNet-Plus-Plus/tree/main/checkpoints
+- **MEDIUM (fp16)** - https://huggingface.co/huchenlei/ControlNet_plus_plus_collection_fp16/tree/main 
 
 ### Stable Diffusion XL
 There is no official SDXL ControlNet model. All models come from Stable Diffusion community. Here are some collections of SDXL models:
