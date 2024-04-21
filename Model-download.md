@@ -38,6 +38,8 @@ There is no official SDXL ControlNet model. All models come from Stable Diffusio
 - Recolor Luminance
 - Softedge
 - Segment animeface
+#### [TTPLanet Tile Realistic](https://civitai.com/models/330313/ttplanetsdxlcontrolnettilerealistic)
+A realistic tile model trained by community for SDXL.
 
 ### Extensions
 Other models supported in the ControlNet extension.
