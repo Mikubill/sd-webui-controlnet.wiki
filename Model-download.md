@@ -18,7 +18,7 @@ There are three different type of models available of which one needs to be pres
 - **SMALL** - these are LoRa implementations that only use 136 MB each and can be found [here](https://huggingface.co/comfyanonymous/ControlNet-v1-1_fp16_safetensors/tree/main).
 
 #### ControlNet++ models
-[ControlNet++](https://liming-ai.github.io/ControlNet_Plus_Plus/) offers better alignment of output against input condition by replacing the latent space loss function with pixel space cross entropy loss between input control condition and control condition extracted from diffusion output. You can download models in following sources:
+[ControlNet++](https://liming-ai.github.io/ControlNet_Plus_Plus/) offers better alignment of output against input condition by replacing the latent space loss function with pixel space cross entropy loss between input control condition and control condition extracted from diffusion output during training. You can download models in following sources:
 - **LARGE (fp32)** - https://huggingface.co/spaces/limingcv/ControlNet-Plus-Plus/tree/main/checkpoints
 - **MEDIUM (fp16)** - https://huggingface.co/huchenlei/ControlNet_plus_plus_collection_fp16/tree/main 
 
