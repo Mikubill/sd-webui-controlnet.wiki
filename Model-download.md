@@ -42,9 +42,8 @@ There is no official SDXL ControlNet model. All models come from Stable Diffusio
 #### [TTPLanet Tile Realistic](https://civitai.com/models/330313/ttplanetsdxlcontrolnettilerealistic)
 A realistic tile model trained by community for SDXL.
 
-#### [2vXpSwA7 anystyle cnlllite](https://huggingface.co/2vXpSwA7/iroiro-lora/tree/main/test_controlnet)
-grey2color
-anystyle
+#### [2vXpSwA7 cnlllite](https://huggingface.co/2vXpSwA7/iroiro-lora/tree/main/test_controlnet)
+grey2color and anystyle
 
 ### Extensions
 Other models supported in the ControlNet extension.
