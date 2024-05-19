@@ -45,6 +45,9 @@ A realistic tile model trained by community for SDXL.
 #### [2vXpSwA7 cnlllite](https://huggingface.co/2vXpSwA7/iroiro-lora/tree/main/test_controlnet)
 grey2color and anystyle
 
+#### [MistoLine](https://huggingface.co/TheMistoAI/MistoLine/tree/main)
+mistoLine SDXL softedge model
+
 ### Extensions
 Other models supported in the ControlNet extension.
 
