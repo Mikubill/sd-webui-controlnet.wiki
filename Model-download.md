@@ -48,6 +48,9 @@ grey2color and anystyle
 #### [MistoLine](https://huggingface.co/TheMistoAI/MistoLine/tree/main)
 mistoLine SDXL softedge model
 
+#### [kataragi/ControlNet-LineartXL](https://huggingface.co/kataragi/ControlNet-LineartXL/tree/main)
+SDXL lineart model that specializes in anime
+
 ### Extensions
 Other models supported in the ControlNet extension.
 
