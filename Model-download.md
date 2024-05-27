@@ -55,8 +55,6 @@ Kataragi has several SDXL models trained. Half precision models (2.5G) and rank1
 - [Lineart](https://huggingface.co/kataragi/ControlNet-LineartXL/tree/main)
 - [Line2Color](https://huggingface.co/kataragi/controlnetXL_line2color/tree/main)
 
-SDXL lineart model that specializes in anime
-
 ### Extensions
 Other models supported in the ControlNet extension.
 
