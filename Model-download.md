@@ -48,7 +48,13 @@ grey2color and anystyle
 #### [MistoLine](https://huggingface.co/TheMistoAI/MistoLine/tree/main)
 mistoLine SDXL softedge model
 
-#### [kataragi/ControlNet-LineartXL](https://huggingface.co/kataragi/ControlNet-LineartXL/tree/main)
+#### [Kataragi's SDXL models](https://huggingface.co/kataragi/)
+Kataragi has several SDXL models trained. Half precision models (2.5G) and rank128 LoRAs (400MB) are provided.
+- [Inpaint](https://huggingface.co/kataragi/controlnetXL_inpaint/tree/main)
+- [Recolor](https://huggingface.co/kataragi/ControlNet-recolorXL/tree/main)
+- [Lineart](https://huggingface.co/kataragi/ControlNet-LineartXL/tree/main)
+- [Line2Color](https://huggingface.co/kataragi/controlnetXL_line2color/tree/main)
+
 SDXL lineart model that specializes in anime
 
 ### Extensions
