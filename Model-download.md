@@ -55,6 +55,12 @@ Kataragi has several SDXL models trained. Half precision models (2.5G) and rank1
 - [Lineart](https://huggingface.co/kataragi/ControlNet-LineartXL/tree/main)
 - [Line2Color](https://huggingface.co/kataragi/controlnetXL_line2color/tree/main)
 
+#### [Xinsir's SDXL models](https://huggingface.co/xinsir)
+- [Canny](https://huggingface.co/xinsir/controlnet-canny-sdxl-1.0)
+- [Openpose](https://huggingface.co/xinsir/controlnet-openpose-sdxl-1.0)
+- [Scribble](https://huggingface.co/xinsir/controlnet-scribble-sdxl-1.0)
+- [Scribble-Anime](https://huggingface.co/xinsir/anime-painter)
+
 ### Extensions
 Other models supported in the ControlNet extension.
 
