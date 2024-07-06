@@ -112,7 +112,8 @@ The current API version is `1`.
 
 This object describes a ControlNet processing unit entirely. It has the following properties:
 
-- `"input_image"` : image to use in this unit. defaults to `null`
+- `"enabled"` : Whether this unit is enabled. defaults to `False`
+- `"image"` : image to use in this unit. defaults to `null`
 - `"mask"` : mask pixel_perfect to filter the image. defaults to `null`
 - `"module"` : preprocessor to use on the image passed to this unit before using it for conditioning. accepts values returned by the `/controlnet/module_list` route. defaults to `"none"`
 - `"model"` : name of the model to use for conditioning in this unit. accepts values returned by the `/controlnet/model_list` route. defaults to `"None"`
@@ -149,7 +150,8 @@ This is the example to work with `/sdapi/v1/txt2img`:
     "controlnet": {
       "args": [
         {
-          "input_image": "base64...",
+          "enabled": true,
+          "image": "base64...",
           "model": "diff_control_sd15_depth_fp16 [978ef0a1]"
         }
       ]
@@ -168,6 +170,7 @@ This is the example to work with `/sdapi/v1/img2img`:
     "controlnet": {
       "args": [
         {
+          "enabled": true,
           "module": "depth",
           "model": "diff_control_sd15_depth_fp16 [978ef0a1]"
         }
@@ -210,7 +213,8 @@ payload = {
         "controlnet": {
             "args": [
                 {
-                    "input_image": encoded_image,
+                    "enabled": True,
+                    "image": encoded_image,
                     "module": "canny",
                     "model": "control_v11p_sd15_canny [d14c016b]",
                 }
